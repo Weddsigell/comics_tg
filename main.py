@@ -2,22 +2,47 @@ import random
 from environs import Env
 from download_comics import get_comics, download_img
 from send_comics import publish_comics_tg
-env = Env()
-env.read_env()
+import argparse
 
 
-TOKEN_TG_BOT = env.str('TOKEN_TG_BOT')
-ID_TG_CHANNEL = env.str('ID_TG_CHANNEL')
+def create_parser():
+    parser = argparse.ArgumentParser(
+        description=(
+            'Публикует случайный комикс в группу телеграмм. '
+            'Для работы нужен телеграмм бот и он должен быть '
+            'администратором канала в который публикуются комиксы.'
+        )
+    )
+    parser.add_argument(
+        '--token_tg_bot',
+        help=(
+            'Токен телеграмм бота. По умолчанию берется из env файла'
+        ),
+        default=env.str('TOKEN_TG_BOT')
+    )
+    parser.add_argument(
+        '--id_tg_channel',
+        help=(
+            'Id канала в телеграмм. Например(@ChannelName). '
+            'По умолчанию берется из env файла'
+        ),
+        default=env.str('ID_TG_CHANNEL')
+    )
+
+    return parser.parse_args()
 
 
-def main():
+def main(id_tg_channel: str, token_tg_bot: str):
     num_comics = random.randint(1, 3143)
     comics_url = f'https://xkcd.com/{num_comics}/info.0.json'
     comics = get_comics(comics_url)
     img = download_img(comics['img'], comics['title'])
-    publish_comics_tg(TOKEN_TG_BOT, ID_TG_CHANNEL, img, comics['alt'])
+    publish_comics_tg(token_tg_bot, id_tg_channel, img, comics['alt'])
     img.unlink()
 
 
 if __name__ == "__main__":
-    main()
+    env = Env()
+    env.read_env()
+    args = create_parser()
+    main(args.id_tg_channel, args.token_tg_bot)
