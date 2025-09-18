@@ -25,7 +25,7 @@ def _get_image_ext(response: requests.Response) -> str | None:
     return None
 
 
-def download_img(img_url: str, img_name: str, path_file: Path=Path.cwd() / 'images') -> Path | None:
+def download_img(img_url: str, img_name: str, path_file: Path=Path.cwd()) -> Path | None:
     response = requests.get(img_url)
     response.raise_for_status()
 
