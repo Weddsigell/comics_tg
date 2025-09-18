@@ -16,6 +16,7 @@ def main():
     comics = get_comics(comics_url)
     img = download_img(comics['img'], comics['title'])
     publish_comics_tg(TOKEN_TG_BOT, ID_TG_CHANNEL, img, comics['alt'])
+    img.unlink()
 
 
 if __name__ == "__main__":
