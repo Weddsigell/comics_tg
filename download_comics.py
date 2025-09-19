@@ -5,7 +5,7 @@ from urllib.parse import urlparse
 import requests
 
 
-def get_comics(comics_url: str) -> dict:
+def get_comic(comics_url: str) -> dict:
     response = requests.get(comics_url)
     response.raise_for_status()
     

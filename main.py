@@ -1,6 +1,6 @@
 import random
 from environs import Env
-from download_comics import get_comics, download_img
+from download_comics import get_comic, download_img
 from send_comics import publish_comics_tg
 import argparse
 
@@ -37,10 +37,10 @@ def create_parser():
 
 def main(id_tg_channel: str, token_tg_bot: str):
     num_comics = random.randint(1, LAST_COMICS_NUM)
-    comics_url = f'https://xkcd.com/{num_comics}/info.0.json'
-    comics = get_comics(comics_url)
-    img = download_img(comics['img'])
-    publish_comics_tg(token_tg_bot, id_tg_channel, img, comics['alt'])
+    comic_url = f'https://xkcd.com/{num_comics}/info.0.json'
+    comic = get_comic(comic_url)
+    img = download_img(comic['img'])
+    publish_comics_tg(token_tg_bot, id_tg_channel, img, comic['alt'])
     img.unlink()
 
 
