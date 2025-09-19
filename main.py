@@ -1,7 +1,7 @@
 import random
 from environs import Env
 from download_comics import get_comic, download_img
-from send_comics import publish_comics_tg
+from send_comic import publish_comic_tg
 import argparse
 
 
@@ -40,7 +40,7 @@ def main(id_tg_channel: str, token_tg_bot: str):
     comic_url = f'https://xkcd.com/{num_comics}/info.0.json'
     comic = get_comic(comic_url)
     img = download_img(comic['img'])
-    publish_comics_tg(token_tg_bot, id_tg_channel, img, comic['alt'])
+    publish_comic_tg(token_tg_bot, id_tg_channel, img, comic['alt'])
     img.unlink()
 
 
