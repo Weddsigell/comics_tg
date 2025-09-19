@@ -32,8 +32,6 @@ def download_img(img_url: str, img_name: str, path_file: Path=Path.cwd()) -> Pat
     ext = _get_image_ext(response)
     if not ext: return None
     path_file = path_file / f'{img_name}{ext}'
-    dirname = os.path.split(path_file)[0]
-    Path(dirname).mkdir(parents=True, exist_ok=True)
     with open(path_file, 'wb') as file:
         file.write(response.content)
     
