@@ -36,7 +36,7 @@ def main(id_tg_channel: str, token_tg_bot: str):
     num_comics = random.randint(1, 3143)
     comics_url = f'https://xkcd.com/{num_comics}/info.0.json'
     comics = get_comics(comics_url)
-    img = download_img(comics['img'], comics['title'])
+    img = download_img(comics['img'])
     publish_comics_tg(token_tg_bot, id_tg_channel, img, comics['alt'])
     img.unlink()
 
