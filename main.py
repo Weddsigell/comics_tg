@@ -42,8 +42,8 @@ def main():
     token_tg_bot = args.token_tg_bot
     id_tg_channel = args.id_tg_channel
 
-    num_comics = random.randint(1, LAST_COMICS_NUM)
-    comic_url = f'https://xkcd.com/{num_comics}/info.0.json'
+    num_comic = random.randint(1, LAST_COMICS_NUM)
+    comic_url = f'https://xkcd.com/{num_comic}/info.0.json'
     comic = get_comic(comic_url)
     img = download_img(comic['img'])
     try:
