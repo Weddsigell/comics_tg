@@ -5,6 +5,9 @@ from send_comics import publish_comics_tg
 import argparse
 
 
+LAST_COMICS_NUM = 3143
+
+
 def create_parser():
     parser = argparse.ArgumentParser(
         description=(
@@ -33,7 +36,7 @@ def create_parser():
 
 
 def main(id_tg_channel: str, token_tg_bot: str):
-    num_comics = random.randint(1, 3143)
+    num_comics = random.randint(1, LAST_COMICS_NUM)
     comics_url = f'https://xkcd.com/{num_comics}/info.0.json'
     comics = get_comics(comics_url)
     img = download_img(comics['img'])
